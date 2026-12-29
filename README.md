@@ -1,15 +1,21 @@
 # Map2List (public beta)
 
-**[Live demo](https://vaibhavlande54.github.io/map2list/)** · Free, no API key. (Available once GitHub Pages finishes deployment.)
+**[Live demo](https://vaibhavlande54.github.io/map2list/)** · Free, no API key.
 
-An area + category → Excel workflow for public business research. Copyright (c) 2026 Vaibhav Lande. Original code is MIT licensed; third-party data remains subject to its own licenses. See DATA-LICENSES.md.
+Find local businesses and export their details to Excel. Copyright (c) 2026 Vaibhav Lande. Original code is MIT licensed; third-party data remains subject to its own licenses. See DATA-LICENSES.md.
+
+## Example
+
+1. Enter **Pune** and choose **Hospitals**.
+2. Select a search radius and click **Find businesses**.
+3. Review the results, then click **Download Excel** to save business names, addresses, available public phone numbers, emails, websites and source links. Missing contact details stay blank.
 
 ## GitHub Pages
 
 To deploy the static demo for free: Settings → Pages → Deploy from a branch → main → /docs → Save. The same web app is in dist for local development.
 
 ## Run
-Serve dist with a local HTTP server, e.g. `python -m http.server 8000 -d dist`. Open http://localhost:8000. Select a place from the filtered Indian GeoNames index (7,332 populated places), or set coordinates, choose categories and a 0.5–5 km radius, then Find businesses. Filter the results and download Excel or CSV. The bundled Pune snapshot was captured from the provider on 29 December 2026 at 11:55:08 UTC, a 1.2 km sample of hospitals and clinic tags. It contains 47 named deduplicated rows; unconfirmed contact fields are withheld in this public snapshot. No contacts are invented.
+Install Node.js 22 or newer, extract or clone the project, then run `npm test` and `npm start`. Open http://127.0.0.1:4173. No npm install or API key is required. Select a place from the filtered Indian GeoNames index (7,332 populated places), or set coordinates, choose categories and a 0.5–5 km radius, then Find businesses. Filter the results and download Excel or CSV. The bundled Pune snapshot was captured from the provider on 29 December 2026 at 11:55:08 UTC, a 1.2 km sample of hospitals and clinic tags. It contains 47 named deduplicated rows; unconfirmed contact fields are withheld in this public snapshot. No contacts are invented.
 
 ## User guide
 
