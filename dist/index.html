@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Map2List: select an area and business category, then download a source-linked Excel sheet."><title>Map2List · Find businesses</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="topbar"><a href="./" class="brand"><span class="mark" aria-hidden="true">▦</span>Map2List</a><div class="head-right"><span class="private">Public beta</span><button id="guide-button" class="guide-button" type="button" aria-expanded="false" aria-controls="guide">User guide</button></div></div></header>
+<main>
+<section id="guide" class="guide panel" hidden>
+<div class="section-head"><h2>How to use Map2List</h2><button id="close-guide" class="ghost" type="button">Close</button></div>
+<ol class="guide-steps">
+<li><strong>Choose an area.</strong> Type a city or locality such as Pune, then tap a suggestion. For other locations, enter latitude and longitude in Advanced options.</li>
+<li><strong>Choose categories.</strong> Select a category from the menu. Add up to six, or remove a category by tapping ×. Pick a distance from the area center.</li>
+<li><strong>Find businesses.</strong> Tap Find businesses and wait for the results. The free data source returns up to 200 records per bounded search.</li>
+<li><strong>Review and export.</strong> Enable “With phone/email” to see the listings containing contact details. Tap Download Excel. The file contains the business data and a separate Sources and notes sheet.</li>
+</ol>
+<p class="guide-note"><b>What if details are missing?</b> A blank field means the public listing does not contain that information. Verify the contact using the linked source or an authorized official business directory. No details are guessed.</p>
+<p class="guide-note"><b>Try it now:</b> use the saved Pune healthcare example, no network search required.</p>
+</section>
+<section class="intro"><div><h1>Find places. Make lists.</h1><p>Find local businesses by area and category, then download an Excel sheet.</p></div><span class="tag">Free · no API key</span></section>
+<section id="search-section" class="panel search-panel">
+<div class="section-head"><h2>Find businesses</h2><button id="snapshot" class="ghost" type="button">Try Pune example</button></div>
+<form id="search-form">
+<div class="fields">
+<div class="area-field"><label for="area">1. Area or city</label><div class="area-wrap"><input id="area" placeholder="E.g. Pune or Beed" autocomplete="off" value="Pune, Maharashtra" required><div id="suggestions" class="suggestions" hidden></div></div><p class="hint" id="area-note">Select a locality from the offline catalog.</p></div>
+<div><label for="category-select">2. Category</label><select id="category-select"><option value="">Add a business category</option></select><div class="selected-cats" id="categories" aria-label="Selected categories"></div><p class="hint" id="cat-count">2 of 6 categories selected</p></div>
+<div><label for="radius">3. Search radius</label><select id="radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option><option value="5">5 km</option></select><p class="hint">From the selected area center.</p></div>
+</div>
+<div class="search-bottom"><button id="search" class="primary" type="submit">Find businesses</button><span class="hint">Up to 200 results per search. Missing details stay blank.</span></div>
+</form>
+<details id="coordinate-box" class="advanced"><summary>Advanced location / import</summary><p class="hint">Use coordinates for an area not in the city catalog.</p><div class="coord-grid"><label>Latitude<input id="lat" type="number" step="any" min="-90" max="90"></label><label>Longitude<input id="lon" type="number" step="any" min="-180" max="180"></label><button type="button" class="sub" id="use-coords">Set location</button></div><label for="import">Import an authorized Overpass JSON file</label><input type="file" id="import" accept=".json,application/json"></details>
+</section>
+<section id="results-section" class="panel results-panel">
+<div class="section-head results-head"><div><h2 id="result-title">Pune healthcare snapshot</h2><p id="result-subtitle" class="hint">Loading captured public listings…</p></div><span id="mode" class="tag">Snapshot</span></div>
+<div id="status" role="status" class="status">Loading…</div>
+<div class="stats"><div><strong id="count">—</strong><small>Businesses</small></div><div><strong id="phones">—</strong><small>With phone</small></div><div><strong id="emails">—</strong><small>With email</small></div><div><strong id="contact">—</strong><small>Any contact</small></div></div>
+<div class="quality"><div class="labelrow"><span>Contact coverage</span><b id="coverage">—</b></div><div class="meter"><span id="bar"></span></div><p id="quality-note" class="hint">Missing details are not invented.</p></div>
+<div class="downloads"><button id="export" class="primary" disabled>Download Excel (.xlsx)</button><button id="csv" class="sub" disabled>CSV</button></div>
+<div class="tools"><input id="filter" placeholder="Filter business names…" aria-label="Filter results"><label class="check"><input id="only-contact" type="checkbox">With phone/email</label></div>
+<div class="table-scroll"><table><thead><tr><th>Business / practice</th><th>Category & specialty</th><th>Public phone</th><th>Public email</th><th>Website</th><th>Address / source</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-end"><span id="shown" class="hint">0 rows</span><div><button class="sub" id="prev">Previous</button><button class="sub" id="next">Next</button></div></div>
+</section>
+<footer><button type="button" id="back-search" class="ghost">New search</button><details><summary>Data sources & responsible use</summary><p>Business data: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a>. Area index: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames (CC BY 4.0, filtered/rounded)</a>. API: <a href="https://overpass.private.coffee/" target="_blank" rel="noopener">Private.coffee — terms & privacy</a>.</p><p>Public map data is incomplete and may be outdated. Not a patient directory or medical advice. Confirm business contacts and respect applicable consent and outreach rules. Lookup sends coordinates and selected categories only to the provider. No automatic marketing. Exports remain on your device.</p></details><small>Map2List · Public beta</small></footer>
+</main><script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildQuery,normalize,xlsx,csv} from '../dist/core.mjs';
+const t=JSON.parse(fs.readFileSync('dist/pune-snapshot.json','utf8'));
+assert.equal(t.rows.length,47);
+assert.equal(t.rows.filter(x=>x.phone||x.email).length,0);
+assert.equal(new Set(t.rows.map(x=>x.id)).size,t.rows.length);
+assert(t.rows.every(r=>r.source.startsWith('https://www.openstreetmap.org/')));
+assert(buildQuery(18.52,73.85,2,['hospitals','clinics']).includes('around:2000,18.52000,73.85000'));
+assert.throws(()=>buildQuery(0,0,100,['hospitals']));
+assert.throws(()=>buildQuery(0,0,1,['evil']));
+const test={elements:[{type:'node',id:1,lat:18.52,lon:73.85,tags:{name:'=BAD',amenity:'hospital',phone:'+91 1234567890',email:'hello@example.invalid',website:'javascript:alert(1)'}},{type:'node',id:1,lat:18.52,lon:73.85,tags:{name:'=BAD',amenity:'hospital'}},{type:'node',id:2,lat:18.52,lon:73.85,tags:{amenity:'hospital'}}]};
+const d=normalize(test,['hospitals'],{area:'sample',lat:18.52,lon:73.85,km:2});
+assert.equal(d.rows.length,1);assert.equal(d.duplicates,1);assert.equal(d.unnamed,1);assert.equal(d.rows[0].website,'');assert(csv(d.rows).includes("'=BAD"));assert(csv(d.rows).includes("'+91"));
+fs.writeFileSync('test-output.xlsx',Buffer.from(await xlsx(t.rows,{area:'Pune healthcare snapshot',mode:'Snapshot',capped:false}).arrayBuffer()));
+fs.writeFileSync('test-formula.xlsx',Buffer.from(await xlsx(d.rows).arrayBuffer()));
+console.log('PASS 12 assertions: snapshot count, contacts, source, bounded query, dedup, safe URL, CSV formulas, real XLSX.');

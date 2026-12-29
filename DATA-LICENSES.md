@@ -1,0 +1,6 @@
+# Data licenses and provenance
+The MIT License in LICENSE applies to Map2List's original application code, not to third-party datasets.
+
+* `dist/places.json` and `docs/places.json`: data from GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Filtered to Indian populated places, joined to administrative names and rounded geo coordinates.
+* `dist/pune-snapshot.json` and `docs/pune-snapshot.json`: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Query via Private.coffee Overpass, captured 2026-12-29 UTC. Filtered, normalized, and deduplicated. The retained snapshot in this repository is provided under ODbL 1.0, including source object links. For publication, contact fields whose organization provenance has not been confirmed are omitted. The provider's usage terms and privacy notice are at https://overpass.private.coffee/.
+* Live searches are source-listed, not independently verified. The free public instance is for low-volume pilot use. For scale use authorized data, regional database extracts or dedicated infrastructure. Never use it as a patient directory or collect private personal contacts.
