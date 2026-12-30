@@ -1,5 +1,7 @@
 # Map2List (public beta)
 
+**Created by [Vaibhav Lande](https://github.com/vaibhavlande54)** · Copyright © 2026 · MIT license.
+
 **[Live demo](https://vaibhavlande54.github.io/map2list/)** · Free, no API key.
 
 Find local businesses and export their details to Excel. Copyright (c) 2026 Vaibhav Lande. Original code is MIT licensed; third-party data remains subject to its own licenses. See DATA-LICENSES.md.
