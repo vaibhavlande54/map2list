@@ -1,5 +1,7 @@
 # Map2List (public beta)
 
+[Release information, citation and integrity records](RELEASE.md).
+
 **Created by [Vaibhav Lande](https://github.com/vaibhavlande54)** · Copyright © 2026 · MIT license.
 
 **[Live demo](https://vaibhavlande54.github.io/map2list/)** · Free, no API key.

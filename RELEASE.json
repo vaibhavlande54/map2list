@@ -1,0 +1,25 @@
+{
+  "project": "Map2List",
+  "version": "0.3.0",
+  "creator": "Vaibhav Lande",
+  "project_owner": "Vaibhav Lande",
+  "implementation": "AI-assisted",
+  "copyright": "Copyright © 2026 Vaibhav Lande (original project work)",
+  "license": "MIT",
+  "provenance_documented_on": "2026-12-30",
+  "update_scope": "Documentation and provenance only; existing version and application logic unchanged",
+  "previous_source_commit": "e8b297e30fc9bad9b767636e38ec4193ecf7c4f0",
+  "repository": "https://github.com/vaibhavlande54/map2list",
+  "live_url": "https://vaibhavlande54.github.io/map2list/",
+  "purpose": "Find local businesses and export their details to Excel.",
+  "validation": [
+    "12 automated assertions passed on Node.js 24.24.0 (npm test, 2026-12-30).",
+    "Historical Pune healthcare pilot: 47 named listings, three with contact information.",
+    "Historical Beed 500 m pilot: 13 listings, no available phone/email fields; the exported workbook opened successfully. A 2 km query timed out.",
+    "Results are source-listed public business details, not independently verified or exhaustive; missing fields are left blank. No private contact or patient data is required."
+  ],
+  "third_party_notices": "GeoNames and OpenStreetMap data are separately licensed (CC BY 4.0 and ODbL respectively); data attribution and terms remain in DATA-LICENSES.md.",
+  "integrity_notice": "Copyright © 2026 Vaibhav Lande for original project work; MIT permits reuse under its terms. Third-party dependencies and data retain their own rights. Implementation was AI-assisted. Integrity hashes and Git history establish file identity and change history, not legal ownership registration or proof of unaided authorship.",
+  "source_manifest": "SOURCE-SHA256SUMS.txt",
+  "deployment_manifest": "docs/SHA256SUMS.txt"
+}
